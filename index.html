@@ -138,11 +138,10 @@ h1 {
 
   <div class="body">
     <h1>Redirecting you to Hammad YouTube Live</h1>
-    <p class="sub">The YouTube app should open on its own. If it doesn’t, tap the button below.</p>
-
-    <button class="btn" id="openApp" type="button">Open in YouTube app</button>
+    <p class="sub" id="sub">Opening the YouTube app…</p>
 
     <div id="more">
+      <button class="btn" id="openApp" type="button">Open in YouTube app</button>
       <a class="btn alt hidden" id="openSafari" href="#">Open in Safari</a>
       <a class="btn alt" id="openWeb" href="#">Watch in browser</a>
       <div class="tip" id="tip"></div>
@@ -205,17 +204,24 @@ h1 {
     return;
   }
 
-  // Auto-redirect as soon as the page loads
-  setTimeout(openApp, 350);
-
-  // Still on this page after a moment? Show extra options.
-  setTimeout(function () {
-    if (left) return;
+  function showButton() {
+    $("sub").textContent = "Tap the button to open the video in the YouTube app.";
     $("more").classList.add("show");
     $("tip").innerHTML = isInApp
       ? "<b>Still not opening?</b><br>Tap the <b>⋯</b> (or share icon) at the top of this page, choose <b>Open in browser</b>, then tap <b>Open in YouTube app</b>."
       : "<b>Still not opening?</b><br>Make sure the YouTube app is installed, then tap <b>Open in YouTube app</b>.";
-  }, 2600);
+  }
+
+  // If the person comes back to this page, show the button right away
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden && left) showButton();
+  });
+
+  // Auto-redirect immediately, no waiting
+  openApp();
+
+  // Still here after a moment? Instagram blocked it, so show the button
+  setTimeout(function () { if (!left) showButton(); }, 2500);
 })();
 </script>
 
