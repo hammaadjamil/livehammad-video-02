@@ -3,83 +3,59 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0e0e11">
+<meta name="theme-color" content="#0a0a0a">
 <title>Hammad YouTube Live</title>
 
 <style>
 :root {
-  --bg: #0e0e11;
-  --panel: #18181d;
-  --line: #2a2a32;
-  --text: #f4f4f6;
-  --muted: #9a9aa6;
-  --red: #ff2e3a;
-  --blue: #6ab0ff;
+  --red: #ff1f1f;
+  --bg: #0a0a0a;
+  --line: #222;
+  --text: #f0f0f0;
+  --muted: #8a8a94;
   box-sizing: border-box;
 }
-* { box-sizing: border-box; }
-html, body { margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
   min-height: 100vh;
   display: grid;
   place-items: center;
-  padding: 20px;
+  padding: 24px;
   background: var(--bg);
   color: var(--text);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 }
 
-.card {
+.wrap {
   width: 100%;
-  max-width: 420px;
-  background: var(--panel);
-  border: 1px solid var(--line);
+  max-width: 380px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.icon {
+  width: 76px;
+  height: 76px;
   border-radius: 20px;
-  overflow: hidden;
-}
-
-.thumb {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  background: #000;
-}
-.thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  opacity: .8;
-}
-.bar {
-  position: absolute;
-  left: 0; bottom: 0;
-  width: 100%;
-  height: 4px;
-  background: rgba(255,255,255,.15);
-}
-.bar i {
-  display: block;
-  height: 100%;
-  width: 0;
   background: var(--red);
-  animation: fill 2.4s linear forwards;
+  display: grid;
+  place-items: center;
+  animation: pulse 1.2s ease-in-out infinite;
 }
-@keyframes fill { to { width: 100%; } }
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.06); opacity: .85; }
+}
 
-.body { padding: 22px 22px 24px; }
+h1 { font-size: 24px; line-height: 1.3; }
+.sub { color: var(--muted); font-size: 14.5px; line-height: 1.55; }
 
-h1 {
-  margin: 0 0 8px;
-  font-size: 22px;
-  line-height: 1.3;
-}
-.sub {
-  margin: 0;
-  color: var(--muted);
-  font-size: 14.5px;
-  line-height: 1.55;
-}
+#more { display: none; width: 100%; }
+#more.show { display: block; }
 
 .btn {
   display: block;
@@ -93,59 +69,46 @@ h1 {
   font: inherit;
   font-size: 16px;
   font-weight: 700;
-  text-align: center;
   text-decoration: none;
   cursor: pointer;
 }
-.btn.alt {
-  background: #26262e;
-  color: var(--text);
-  font-weight: 600;
-}
+.btn.alt { background: #202027; color: var(--text); font-weight: 600; }
 .btn:active { transform: scale(.98); }
-.btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-
-#more { display: none; }
-#more.show { display: block; }
+.btn:focus-visible { outline: 2px solid #6ab0ff; outline-offset: 2px; }
 
 .tip {
   margin-top: 16px;
   padding: 14px;
-  border-radius: 12px;
-  background: var(--bg);
   border: 1px solid var(--line);
+  border-radius: 12px;
   font-size: 13.5px;
   line-height: 1.6;
   color: #c9c9d2;
+  text-align: left;
 }
 .tip b { color: var(--text); }
 
 .hidden { display: none !important; }
 
-@media (prefers-reduced-motion: reduce) {
-  .bar i { animation-duration: .01s; }
-}
+@media (prefers-reduced-motion: reduce) { .icon { animation: none; } }
 </style>
 </head>
 
 <body>
 
-<main class="card">
-  <div class="thumb">
-    <img id="thumbnail" alt="Hammad YouTube Live">
-    <div class="bar"><i></i></div>
+<main class="wrap">
+  <div class="icon">
+    <svg width="34" height="34" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
   </div>
 
-  <div class="body">
-    <h1>Redirecting you to Hammad YouTube Live</h1>
-    <p class="sub" id="sub">Opening the YouTube app…</p>
+  <h1>Redirecting you to Hammad YouTube Live</h1>
+  <p class="sub" id="sub">Opening the YouTube app…</p>
 
-    <div id="more">
-      <button class="btn" id="openApp" type="button">Open in YouTube app</button>
-      <a class="btn alt hidden" id="openSafari" href="#">Open in Safari</a>
-      <a class="btn alt" id="openWeb" href="#">Watch in browser</a>
-      <div class="tip" id="tip"></div>
-    </div>
+  <div id="more">
+    <button class="btn" id="openApp" type="button">Open in YouTube app</button>
+    <a class="btn alt hidden" id="openSafari" href="#">Open in Safari</a>
+    <a class="btn alt" id="openWeb" href="#">Watch in browser</a>
+    <div class="tip" id="tip"></div>
   </div>
 </main>
 
@@ -153,12 +116,9 @@ h1 {
 (function () {
   "use strict";
 
-  /* ========= YOUR VIDEO / LIVE ID (change only this) =========
-     From https://www.youtube.com/watch?v=Az7kbGMYS-E  →  Az7kbGMYS-E  */
+  /* ===== YOUR VIDEO / LIVE ID (change only this) ===== */
   var VIDEO_ID = "Az7kbGMYS-E";
-  /* ============================================================ */
-
-  var $ = function (id) { return document.getElementById(id); };
+  /* =================================================== */
 
   var ua = navigator.userAgent || "";
   var isAndroid = /Android/i.test(ua);
@@ -166,61 +126,52 @@ h1 {
               (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   var isInApp = /Instagram|FBAN|FBAV|FB_IAB|Snapchat|TikTok|Line\//i.test(ua);
 
-  var webUrl = "https://www.youtube.com/watch?v=" + VIDEO_ID;
-  var androidIntent =
+  var ytUrl = "https://www.youtube.com/watch?v=" + VIDEO_ID;
+  var intentUri =
     "intent://www.youtube.com/watch?v=" + VIDEO_ID +
-    "#Intent;scheme=https;package=com.google.android.youtube;" +
-    "S.browser_fallback_url=" + encodeURIComponent(webUrl) + ";end";
+    "#Intent;package=com.google.android.youtube;scheme=https;" +
+    "S.browser_fallback_url=" + encodeURIComponent(ytUrl) + ";end";
   var iosScheme = "youtube://www.youtube.com/watch?v=" + VIDEO_ID;
 
-  $("thumbnail").src = "https://img.youtube.com/vi/" + VIDEO_ID + "/hqdefault.jpg";
-  $("openWeb").href = webUrl;
+  document.getElementById("openWeb").href = ytUrl;
 
   var left = false;
-  document.addEventListener("visibilitychange", function () { if (document.hidden) left = true; });
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) left = true;
+  });
   window.addEventListener("pagehide", function () { left = true; });
 
   function openApp() {
-    if (isAndroid) {
-      window.location.href = androidIntent;
-    } else if (isIOS) {
-      window.location.href = iosScheme;
-    } else {
-      window.location.href = webUrl;
-    }
-  }
-
-  // iPhone + Instagram: one-tap jump to Safari, where the YouTube app link works
-  if (isIOS && isInApp) {
-    $("openSafari").href = "x-safari-https://" + location.host + location.pathname + location.search;
-    $("openSafari").classList.remove("hidden");
-  }
-
-  $("openApp").addEventListener("click", openApp);
-
-  // Desktop: no app to open, go straight to YouTube
-  if (!isAndroid && !isIOS) {
-    window.location.replace(webUrl);
-    return;
+    if (isIOS)          window.location.href = iosScheme;
+    else if (isAndroid) window.location.href = intentUri;
+    else                window.location.href = ytUrl;
   }
 
   function showButton() {
-    $("sub").textContent = "Tap the button to open the video in the YouTube app.";
-    $("more").classList.add("show");
-    $("tip").innerHTML = isInApp
+    document.getElementById("sub").textContent = "Tap the button to open the video in the YouTube app.";
+    document.getElementById("more").classList.add("show");
+    document.getElementById("tip").innerHTML = isInApp
       ? "<b>Still not opening?</b><br>Tap the <b>⋯</b> (or share icon) at the top of this page, choose <b>Open in browser</b>, then tap <b>Open in YouTube app</b>."
       : "<b>Still not opening?</b><br>Make sure the YouTube app is installed, then tap <b>Open in YouTube app</b>.";
   }
 
-  // If the person comes back to this page, show the button right away
+  document.getElementById("openApp").addEventListener("click", openApp);
+
+  if (isIOS && isInApp) {
+    var s = document.getElementById("openSafari");
+    s.href = "x-safari-https://" + location.host + location.pathname + location.search;
+    s.classList.remove("hidden");
+  }
+
+  // Coming back to this page after the app opened: show the button
   document.addEventListener("visibilitychange", function () {
     if (!document.hidden && left) showButton();
   });
 
-  // Auto-redirect immediately, no waiting
+  // Fire the redirect instantly, nothing shown before it
   openApp();
 
-  // Still here after a moment? Instagram blocked it, so show the button
+  // Still here after a moment? Show the button as a backup
   setTimeout(function () { if (!left) showButton(); }, 2500);
 })();
 </script>
