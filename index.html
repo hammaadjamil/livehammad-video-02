@@ -1,0 +1,340 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hammad YouTube SNAP</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #111827;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 430px;
+  background: #1f2937;
+  padding: 30px;
+  border-radius: 16px;
+  text-align: center;
+}
+
+h1 { color: #ff4545; }
+
+input {
+  width: 100%;
+  padding: 14px;
+  border: 0;
+  border-radius: 8px;
+  margin: 15px 0;
+  font-size: 15px;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  border: 0;
+  border-radius: 8px;
+  background: #ff3030;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+p { color: #cbd5e1; }
+
+#result { display: none; }
+
+a { color: #60a5fa; }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>YOUTUBE SNAP</h1>
+<p>Generate your custom YouTube video link.</p>
+
+<input id="videoUrl"
+placeholder="Paste YouTube video URL">
+
+<button onclick="generateLink()">
+Generate SNAP Link
+</button>
+
+<div id="result">
+<p>Your SNAP link:</p>
+<input id="snapLink" readonly>
+<button onclick="copyLink()">Copy Link</button>
+</div>
+
+</div>
+
+<script>
+
+// YOUR DEFAULT YOUTUBE VIDEO
+const DEFAULT_VIDEO = "Az7kbGMYS-E";
+
+function getVideoId(url) {
+  try {
+    const parsed = new URL(url);
+    const host = parsed.hostname.replace(/^www\./, "");
+
+    if (host === "youtu.be") {
+      return parsed.pathname.split("/")[1];
+    }
+
+    if ([
+      "youtube.com",
+      "m.youtube.com",
+      "music.youtube.com"
+    ].includes(host)) {
+
+      if (parsed.pathname === "/watch") {
+        return parsed.searchParams.get("v");
+      }
+
+      const match = parsed.pathname.match(
+        /^\/(shorts|embed)\/([^/?]+)/
+      );
+
+      return match ? match[2] : null;
+    }
+
+  } catch (e) {
+    return null;
+  }
+
+  return null;
+}
+
+function generateLink() {
+  const url = document.getElementById("videoUrl").value.trim();
+  const id = getVideoId(url);
+
+  if (!id || !/^[a-zA-Z0-9_-]{11}$/.test(id)) {
+    alert("Please enter a valid YouTube URL.");
+    return;
+  }
+
+  const snap = location.origin +
+    location.pathname + "?v=" + id;
+
+  document.getElementById("snapLink").value = snap;
+  document.getElementById("result").style.display = "block";
+}
+
+function copyLink() {
+  const field = document.getElementById("snapLink");
+
+  navigator.clipboard.writeText(field.value)
+    .then(() => alert("Link copied!"))
+    .catch(() => {
+      field.select();
+      document.execCommand("copy");
+      alert("Link copied!");
+    });
+}
+
+// OPEN VIDEO FROM SNAP LINK
+
+const params = new URLSearchParams(location.search);
+const videoId = params.get("v") || DEFAULT_VIDEO;
+
+if (/^[a-zA-Z0-9_-]{11}$/.test(videoId)) {
+  const youtubeURL =
+    "https://www.youtube.com/watch?v=" + videoId;
+
+  document.getElementById("videoUrl").value =
+    youtubeURL;
+
+  // Open YouTube video
+  window.location.replace(youtubeURL);
+}
+
+</script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hammad YouTube SNAP</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #111827;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 430px;
+  background: #1f2937;
+  padding: 30px;
+  border-radius: 16px;
+  text-align: center;
+}
+
+h1 { color: #ff4545; }
+
+input {
+  width: 100%;
+  padding: 14px;
+  border: 0;
+  border-radius: 8px;
+  margin: 15px 0;
+  font-size: 15px;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  border: 0;
+  border-radius: 8px;
+  background: #ff3030;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+p { color: #cbd5e1; }
+
+#result { display: none; }
+
+a { color: #60a5fa; }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>YOUTUBE SNAP</h1>
+<p>Generate your custom YouTube video link.</p>
+
+<input id="videoUrl"
+placeholder="Paste YouTube video URL">
+
+<button onclick="generateLink()">
+Generate SNAP Link
+</button>
+
+<div id="result">
+<p>Your SNAP link:</p>
+<input id="snapLink" readonly>
+<button onclick="copyLink()">Copy Link</button>
+</div>
+
+</div>
+
+<script>
+
+// YOUR DEFAULT YOUTUBE VIDEO
+const DEFAULT_VIDEO = "Az7kbGMYS-E";
+
+function getVideoId(url) {
+  try {
+    const parsed = new URL(url);
+    const host = parsed.hostname.replace(/^www\./, "");
+
+    if (host === "youtu.be") {
+      return parsed.pathname.split("/")[1];
+    }
+
+    if ([
+      "youtube.com",
+      "m.youtube.com",
+      "music.youtube.com"
+    ].includes(host)) {
+
+      if (parsed.pathname === "/watch") {
+        return parsed.searchParams.get("v");
+      }
+
+      const match = parsed.pathname.match(
+        /^\/(shorts|embed)\/([^/?]+)/
+      );
+
+      return match ? match[2] : null;
+    }
+
+  } catch (e) {
+    return null;
+  }
+
+  return null;
+}
+
+function generateLink() {
+  const url = document.getElementById("videoUrl").value.trim();
+  const id = getVideoId(url);
+
+  if (!id || !/^[a-zA-Z0-9_-]{11}$/.test(id)) {
+    alert("Please enter a valid YouTube URL.");
+    return;
+  }
+
+  const snap = location.origin +
+    location.pathname + "?v=" + id;
+
+  document.getElementById("snapLink").value = snap;
+  document.getElementById("result").style.display = "block";
+}
+
+function copyLink() {
+  const field = document.getElementById("snapLink");
+
+  navigator.clipboard.writeText(field.value)
+    .then(() => alert("Link copied!"))
+    .catch(() => {
+      field.select();
+      document.execCommand("copy");
+      alert("Link copied!");
+    });
+}
+
+// OPEN VIDEO FROM SNAP LINK
+
+const params = new URLSearchParams(location.search);
+const videoId = params.get("v") || DEFAULT_VIDEO;
+
+if (/^[a-zA-Z0-9_-]{11}$/.test(videoId)) {
+  const youtubeURL =
+    "https://www.youtube.com/watch?v=" + videoId;
+
+  document.getElementById("videoUrl").value =
+    youtubeURL;
+
+  // Open YouTube video
+  window.location.replace(youtubeURL);
+}
+
+</script>
+
+</body>
+</html>
